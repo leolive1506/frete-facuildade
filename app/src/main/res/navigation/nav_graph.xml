@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.anhanguera.fretes.ui.home.HomeFragment"
+        android:label="Relatório">
+        <action
+            android:id="@+id/action_home_to_addEdit"
+            app:destination="@id/addEditFreightFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/freightListFragment"
+        android:name="com.anhanguera.fretes.ui.list.FreightListFragment"
+        android:label="Fretes">
+        <action
+            android:id="@+id/action_list_to_detail"
+            app:destination="@id/freightDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addEditFreightFragment"
+        android:name="com.anhanguera.fretes.ui.addedit.AddEditFreightFragment"
+        android:label="Add/Edit Freight" />
+
+    <fragment
+        android:id="@+id/freightDetailFragment"
+        android:name="com.anhanguera.fretes.ui.detail.FreightDetailFragment"
+        android:label="Detalhes do Frete">
+        <argument
+            android:name="freightId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.anhanguera.fretes.ui.profile.ProfileFragment"
+        android:label="Perfil" />
+
+</navigation>

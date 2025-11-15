@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Gestão de Fretes</string>
+    <string name="login_title">Gestão de Fretes</string>
+    <string name="login_email_label">Usuário (e-mail)</string>
+    <string name="login_password_label">Senha</string>
+    <string name="login_signin">Entrar</string>
+    <string name="login_signup">Cadastrar</string>
+    <string name="login_forgot">Esqueci a senha</string>
+    <string name="error_invalid_credentials">Credenciais inválidas</string>
+    <string name="error_email">Informe um e-mail válido</string>
+    <string name="error_password">Informe uma senha com pelo menos 6 caracteres</string>
+    <string name="help_email">Use seu e-mail institucional</string>
+    <string name="help_password">Sua senha numérica ou alfanumérica</string>
+</resources>
