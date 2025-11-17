@@ -24,11 +24,16 @@ class FreightListFragment : Fragment() {
         FreightListViewModel.Factory(app.repository)
     }
 
-    private val adapter = FreightAdapter { item ->
-        val action = R.id.freightDetailFragment
-        val args = Bundle().apply { putLong("freightId", item.id) }
-        findNavController().navigate(action, args)
-    }
+    private val adapter = FreightAdapter(
+        onClick = { item ->
+            val action = R.id.freightDetailFragment
+            val args = Bundle().apply { putLong("freightId", item.id) }
+            findNavController().navigate(action, args)
+        },
+        onDelete = { item ->
+            viewModel.delete(item.id)
+        }
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?

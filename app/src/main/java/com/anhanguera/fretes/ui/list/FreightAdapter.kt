@@ -9,7 +9,7 @@ import com.anhanguera.fretes.data.Freight
 import com.anhanguera.fretes.data.FreightStatus
 import com.anhanguera.fretes.databinding.ItemFreightBinding
 
-class FreightAdapter(private val onClick: (Freight) -> Unit) :
+class FreightAdapter(private val onClick: (Freight) -> Unit, private val onDelete: (Freight) -> Unit) :
     ListAdapter<Freight, FreightAdapter.FreightViewHolder>(Diff) {
 
     object Diff : DiffUtil.ItemCallback<Freight>() {
@@ -40,6 +40,7 @@ class FreightAdapter(private val onClick: (Freight) -> Unit) :
             binding.textStatus.setTextColor(color)
             binding.root.setOnClickListener { onClick(item) }
             binding.buttonDetails.setOnClickListener { onClick(item) }
+            binding.buttonDelete.setOnClickListener { onDelete(item) }
         }
     }
 

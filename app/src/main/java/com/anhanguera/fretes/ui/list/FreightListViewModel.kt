@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.switchMap
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import com.anhanguera.fretes.data.Freight
 import com.anhanguera.fretes.data.FreightRepository
 import com.anhanguera.fretes.data.FreightStatus
@@ -24,6 +26,12 @@ class FreightListViewModel(private val repository: FreightRepository) : ViewMode
     }
 
     val statuses = listOf("All", FreightStatus.SCHEDULED, FreightStatus.IN_TRANSIT, FreightStatus.COMPLETED)
+
+    fun delete(id: Long) {
+        viewModelScope.launch {
+            repository.deleteById(id)
+        }
+    }
 
     class Factory(private val repository: FreightRepository) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
